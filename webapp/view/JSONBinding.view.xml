@@ -1,0 +1,189 @@
+<mvc:View controllerName="sapips.training.jsonbinding.controller.JSONBinding"
+   xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    id="JSONBindingView">
+    
+    <Panel
+        id="dataPanel"
+        headerText="{i18n>dataBinding}"
+        class="sapUiResponsiveMargin"
+        width="auto">
+        <Page id="page" title="{i18n>title}">
+            <content>
+                <f:SimpleForm id="simpleForm" editable="true"
+                    layout="ResponsiveGridLayout"
+                    title="Simple Form"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    adjustLabelSpan="false"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false">
+
+                    <Label id="lblEID" text="{i18n>eidLabel}"/>
+                    <Text id="txtEID" text="{i18n>eidLabel}"/>
+
+                    <Label id="lblEIDInput" text="{i18n>eidInputLabel}"/>
+                    <Input id="inpEID" value="" enabled="true"/>
+
+                    <Label id="lblEnabled" text="{i18n>enabledLabel}"/>
+                    <Text id="txtEnabled" text="{i18n>enabledLabel}"/>
+
+                    <Label id="lblEnabledCheck" text="{i18n>enabledCheckLabel}"/>
+                    <CheckBox id="chkEnabled" selected="false"/>
+
+                <Panel
+                    id="addressPanel"
+                    headerText="{i18n>addPanelHeader}"
+                    class="sapUiResponsiveMargin"
+                    width="auto">
+                    <f:SimpleForm
+                        id="addressForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title="{i18n>addressPanelHeader}"
+                        class="sapUiResponsiveMargin"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        adjustLabelSpan="false"
+                        emptySpanL="4"
+                        emptySpanM="4"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false">
+
+                        <Label id="lblAddress" text="{i18n>addressLabel}"/>
+                        <Text id="txtAddress" text="{/Address/Street} {/Address/Zip} {/Address/City}"/>
+                    </f:SimpleForm>
+                </Panel>
+
+                <Panel
+                id="aggregationPanel"
+                headerText="{i18n>aggPanelHeader}"
+                class="sapUiResponsiveMargin"
+                width="auto">
+
+                <List id="productList"
+                    headerText="{i18n>prodListHeader}"
+                    items="{
+                        path: '/Products'
+                    }">
+
+                    <ObjectListItem
+                        id="productListItem"
+                        title="{ProductName}"
+                        number="{
+                            parts: [
+                                {path: 'UnitPrice'},
+                                {path: 'CurrencyCode'}
+                            ],
+                            type: 'sap.ui.model.type.Currency',
+                            formatOptions: { showMeasure: false }
+                        }"
+                        numberUnit="{CurrencyCode}">
+
+                        <attributes>
+                            <ObjectAttribute
+                                id="attrQuantity"
+                                text="{QuantityPerUnit}"/>
+                        </attributes>
+
+                        <attributes>
+                            <ObjectAttribute
+                                id="attrStockValue"
+                                title="{i18n>currStockValue}"
+                                text="{
+                                    parts: [
+                                        {path: 'UnitPrice'},
+                                        {path: 'UnitsInStock'},
+                                        {path: 'CurrencyCode'}
+                                    ],
+                                    formatter: '.formatter.formatStockValue'
+                                }"/>
+                        </attributes>
+                    </ObjectListItem>
+                </List>
+            </Panel>
+
+            <Panel
+                id="productDetailsPanel"
+                headerText="{i18n>prodDtlsPanelHdr}"
+                class="sapUiResponsiveMargin"
+                width="auto">
+
+                <f:SimpleForm
+                    id="productDetailsForm"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    adjustLabelSpan="false"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false">
+
+                    <Label id="lblProductId" text="{i18n>prodIdLbl}"/>
+                    <Input id="inpProductId" value="{ProductId}"/>
+
+                    <Label id="lblProductName" text="{i18n>prodNameLbl}"/>
+                    <Input id="inpProductName" value="{ProductName}"/>
+
+                    <Label id="lblQuantityPerUnit" text="{i18n>quanPerUnitLbl}"/>
+                    <Input id="inpQuantityPerUnit" value="{QuantityPerUnit}"/>
+
+                    <Label id="lblUnitPrice" text="{i18n>unitPriceLbl}"/>
+                    <Input id="inpUnitPrice" value="{UnitPrice}"/>
+
+                    <Label id="lblUnitsInStock" text="{i18n>unitsInStckLbl}"/>
+                    <Input id="inpUnitsInStock" value="{UnitsInStock}"/>
+
+                    <Label id="lblDiscontinued" text="{i18n>discontdLbl}"/>
+                    <Input id="inpDiscontinued" value="{Discontinued}"/>
+                </f:SimpleForm>
+            </Panel>
+
+            <List
+                id="ListModel" 
+                items="{ProductsModel>/Products}">
+                ProductSelect=".onProductSelect"
+                mode="SingleSelectMaster">
+                <items>
+                    <StandardListItem
+                        id="StdListItem"
+                        title="{Eid}"
+                        description="{Address/City}" />
+                </items>
+            </List>
+
+            <Panel
+                id="PanelList" 
+                headerText="Product Details">
+                <Text id="eid"       text="Eid: {/Eid}" />
+                <Text id="enabled"   text="Enabled: {/Enabled}" />
+                <Text id="AddStreet" text="Street: {/Address/Street}" />
+                <Text id="AdCity"    text="City: {/Address/City}" />
+                <Text id="AddZip"    text="Zip: {/Address/Zip}" />
+                <Text id="AddCountry" text="Country: {/Address/Country}" />
+                <Text id="Amount"    text="Sales Amount: {/SalesAmount}" />
+                <Text id="Currcode"  text="Currency Code: {/CurrencyCode}" />
+                
+                <Link
+                    id="SendEmail"
+                    text="Send Email"
+                    href="{parts: ['Eid'], formatter: '.formatter.formatMail'}" />
+
+                <Text
+                    id="format"
+                    text="{parts: ['SalesAmount', 'StockLevel', 'CurrencyCode'], formatter: '.formatter.formatStockValue'}" />
+            </Panel>
+            </f:SimpleForm>
+            </content>  
+        </Page>
+    </Panel>
+</mvc:View>
